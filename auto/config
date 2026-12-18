@@ -1,9 +1,6 @@
 #!/bin/sh
 # UnknownOS Desktop: a very light Debian 13 with LXQt, for older laptops.
-# FLAVOUR=personal adds the Broadcom Wi-Fi driver (not for public downloads, see README).
 set -e
-FLAVOUR="${FLAVOUR:-public}"
-case "$FLAVOUR" in personal|public) ;; *) echo "FLAVOUR must be personal or public" >&2; exit 1 ;; esac
 
 lb config noauto \
     --distribution trixie \
@@ -19,12 +16,7 @@ lb config noauto \
     --chroot-squashfs-compression-type zstd \
     --iso-volume "UnknownOS Desktop" \
     --iso-application "UnknownOS Desktop" \
-    --image-name "unknownos-desktop-$FLAVOUR" \
+    --image-name unknownos-desktop \
     --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=us,gr keyboard-options=grp:alt_shift_toggle" \
     "${@}"
 
-rm -f config/package-lists/broadcom.list.chroot
-if [ "$FLAVOUR" = personal ]; then
-    printf '%s\n' broadcom-sta-dkms dkms linux-headers-amd64 > config/package-lists/broadcom.list.chroot
-fi
-echo "$FLAVOUR" > .flavour

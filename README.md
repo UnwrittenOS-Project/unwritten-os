@@ -8,18 +8,16 @@ system and installs with Calamares.
 
 ```
 sudo apt install live-build
-sudo ./build.sh personal   # or: public
+sudo ./build.sh
 ```
 
-## Two flavours
+## Broadcom Wi-Fi (MacBooks and some other laptops)
 
-- **personal**: includes the Broadcom Wi-Fi driver (`broadcom-sta-dkms`), so Wi-Fi works
-  on a MacBook right away. **Never publish this image.**
-- **public**: without that driver. Run `uos-broadcom-wifi` once, with internet over a cable
-  or USB tethering, to get it from Debian.
+The image has no proprietary Wi-Fi driver, because most computers don't need one.
+On a computer with a Broadcom card that needs it, connect to the internet over a cable
+or USB tethering and run `uos-broadcom-wifi` once: it gets the driver from Debian.
 
-Why: the driver's licence (Broadcom Software License Agreement, section 2.3) lets anyone
-redistribute it unmodified, but makes the distributor defend and indemnify Broadcom against
-third-party claims. We don't take that on for a public download.
+The driver is not shipped in the image because its licence (Broadcom Software License
+Agreement, section 2.3) makes whoever distributes it defend and indemnify Broadcom.
 
 UnknownOS Desktop is not affiliated with or endorsed by Debian, LXQt or Apple.
