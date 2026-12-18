@@ -5,9 +5,10 @@
 set -e
 DOC=/usr/share/doc/unwritten-os
 
-# Broadcom cards that need the wl driver (the list in Debian's broadcom-sta package).
+# Broadcom cards that need the wl driver: debian/broadcom-sta.ids in Debian's broadcom-sta
+# 6.30.223.271-26 (Debian 13). Cards with a free driver (b43, brcmsmac) are left out on purpose.
 has_broadcom() {
-    lspci -nn | grep -qiE '14e4:(4311|4312|4313|4315|4327|4328|4329|432a|432b|432c|432d|4331|4353|4357|4358|4359|4360|4365|43a0|43b1)'
+    lspci -nn | grep -qiE '14e4:(4313|4727|432a|432b|432d|4358|4359|4365|43a0|43b1)'
 }
 has_nvidia() {
     lspci -nn | grep -iE 'vga|3d|display' | grep -qi '10de:'
