@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
 systemctl enable zramswap.service mbpfan.service tlp.service 2>/dev/null || true
-# Only the locales we use, generated once.
-sed -i 's/^# *\(en_US.UTF-8\)/\1/; s/^# *\(el_GR.UTF-8\)/\1/' /etc/locale.gen
+# English only by default; other languages are added from the settings when wanted.
+sed -i 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen
 locale-gen
