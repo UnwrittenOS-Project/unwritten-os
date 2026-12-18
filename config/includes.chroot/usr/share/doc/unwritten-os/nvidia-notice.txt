@@ -1,0 +1,4 @@
+The NVIDIA graphics driver is proprietary software by NVIDIA, under NVIDIA's own licence.
+Without it the free driver (nouveau) works, but slower. It is downloaded from Debian's
+non-free archive; by installing it you accept NVIDIA's licence
+(see /usr/share/doc/nvidia-driver/copyright afterwards).

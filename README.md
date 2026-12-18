@@ -11,13 +11,20 @@ sudo apt install live-build
 sudo ./build.sh
 ```
 
-## Broadcom Wi-Fi (MacBooks and some other laptops)
+## Proprietary drivers
 
-The image has no proprietary Wi-Fi driver, because most computers don't need one.
-On a computer with a Broadcom card that needs it, connect to the internet over a cable
-or USB tethering and run `unwritten-wifi` once: it gets the driver from Debian.
+The image has no proprietary drivers, because most computers don't need them. Run
+`unwritten-drivers` once, with internet: it checks the hardware and offers only what
+that computer needs, downloaded from Debian's own non-free archive.
 
-The driver is not shipped in the image because its licence (Broadcom Software License
-Agreement, section 2.3) makes whoever distributes it defend and indemnify Broadcom.
+| Hardware | Driver (Debian package) | Without it |
+|---|---|---|
+| Broadcom Wi-Fi (e.g. MacBooks) | `broadcom-sta-dkms` | no Wi-Fi: use a cable or USB tethering once |
+| NVIDIA graphics | `nvidia-driver` (checked with `nvidia-detect`) | free `nouveau` driver, slower |
 
-Unwritten OS is not affiliated with or endorsed by Debian, LXQt or Apple.
+Why they are not in the image: Unwritten OS does not redistribute proprietary drivers.
+Broadcom's licence, for example (section 2.3), makes whoever distributes the driver
+defend and indemnify Broadcom. Each user gets them from Debian and accepts the vendor's
+licence directly.
+
+Unwritten OS is not affiliated with or endorsed by Debian, LXQt, Apple, Broadcom or NVIDIA.

@@ -1,4 +1,3 @@
-The Broadcom Wi-Fi driver is proprietary software by Broadcom, licensed by Broadcom
-under its own Software License Agreement. It is downloaded from Debian's non-free
-archive. By installing it you accept that agreement:
-/usr/share/doc/broadcom-sta-dkms/copyright after installation.
+The Broadcom Wi-Fi driver (wl) is proprietary software by Broadcom, under Broadcom's own
+licence agreement. It is downloaded from Debian's non-free archive; by installing it you
+accept that agreement (see /usr/share/doc/broadcom-sta-dkms/copyright afterwards).

@@ -1,0 +1,63 @@
+#!/bin/sh
+# Unwritten OS: installs proprietary drivers on request, from Debian's own non-free archive.
+# The images never carry them: each user gets them from Debian directly, only if their
+# hardware needs them. Supported for now: Broadcom Wi-Fi (wl) and NVIDIA graphics.
+set -e
+DOC=/usr/share/doc/unwritten-os
+
+# Broadcom cards that need the wl driver (the list in Debian's broadcom-sta package).
+has_broadcom() {
+    lspci -nn | grep -qiE '14e4:(4311|4312|4313|4315|4327|4328|4329|432a|432b|432c|432d|4331|4353|4357|4358|4359|4360|4365|43a0|43b1)'
+}
+has_nvidia() {
+    lspci -nn | grep -iE 'vga|3d|display' | grep -qi '10de:'
+}
+
+ask() {
+    printf '%s [y/N] ' "$1"
+    read answer
+    case "$answer" in y|Y|yes) return 0 ;; *) return 1 ;; esac
+}
+
+need_net() {
+    echo "This needs internet (cable, USB tethering or working Wi-Fi)."
+    sudo apt-get update
+}
+
+secure_boot_note() {
+    if command -v mokutil >/dev/null && mokutil --sb-state 2>/dev/null | grep -q enabled; then
+        echo "Secure Boot is on: the system will ask you to set a password for a new key."
+        echo "After the reboot, choose 'Enroll MOK' and type that password, or the driver will not load."
+    fi
+}
+
+install_broadcom() {
+    cat "$DOC/broadcom-notice.txt"
+    ask "Install the Broadcom Wi-Fi driver?" || return 0
+    need_net
+    secure_boot_note
+    sudo apt-get install -y "linux-headers-$(uname -r)" broadcom-sta-dkms
+    sudo modprobe -r b44 b43 b43legacy ssb brcmsmac bcma 2>/dev/null || true
+    sudo modprobe wl
+    echo "Done. Wi-Fi networks should now appear in the network icon."
+}
+
+install_nvidia() {
+    cat "$DOC/nvidia-notice.txt"
+    ask "Install the NVIDIA graphics driver?" || return 0
+    need_net
+    sudo apt-get install -y nvidia-detect
+    if ! nvidia-detect | grep -q 'nvidia-driver'; then
+        nvidia-detect || true
+        echo "Debian's current NVIDIA driver does not support this card. The free driver stays."
+        return 0
+    fi
+    secure_boot_note
+    sudo apt-get install -y "linux-headers-$(uname -r)" nvidia-driver firmware-misc-nonfree
+    echo "Done. Restart the computer to use the NVIDIA driver."
+}
+
+found=no
+if has_broadcom; then found=yes; echo "== Broadcom Wi-Fi card found"; install_broadcom; fi
+if has_nvidia;   then found=yes; echo "== NVIDIA graphics card found"; install_nvidia; fi
+[ "$found" = yes ] || echo "This computer needs no proprietary drivers."

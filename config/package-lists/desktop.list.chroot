@@ -57,5 +57,7 @@ console-setup
 keyboard-configuration
 nano
 curl
+pciutils
+mokutil
 unzip
 bash-completion
