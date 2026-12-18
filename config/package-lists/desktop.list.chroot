@@ -62,7 +62,7 @@ firefox-esr
 # Mac and laptop
 mbpfan
 zram-tools
-tlp
+power-profiles-daemon
 
 # Basics
 sudo
