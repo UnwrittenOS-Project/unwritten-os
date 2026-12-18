@@ -29,6 +29,12 @@ sudo ./setup-chroot.sh
 sudo ./build.sh
 ```
 
+`sudo ./test.sh` builds the compositor's working tree with its tests in the
+chroot and runs the keyboard and shortcut tests; give it test names, such as
+`'xkb_tracker_test|input_test'`, to run others. It runs them without
+upstream's `tests/isolate.py`, which guards a desktop session the chroot does
+not have.
+
 ## Licence
 
 Changes to Cutefish's repositories stay under their BSD-3-Clause licence, so
