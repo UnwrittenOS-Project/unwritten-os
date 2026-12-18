@@ -1,0 +1,3 @@
+# Frames are rebuilt by boot.py; the full-size image by contrib.py.
+/out/frames_*/
+/out/contributors.png
