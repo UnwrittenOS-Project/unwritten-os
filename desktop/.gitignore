@@ -1,0 +1,5 @@
+/src/
+/chroot/
+/pin/*/*.deb
+/pin/*/Packages
+/pin/*/cutefish.gpg

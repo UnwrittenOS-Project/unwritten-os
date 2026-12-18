@@ -1,0 +1,57 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: trixie-nightly
+Components: main
+Date: Thu, 17 Dec 2026 22:37:13 +0000
+Label: Cutefish
+Origin: Cutefish
+Suite: trixie-nightly
+MD5Sum:
+ daf02f5ba06555e6e1e2b40f2633daad            30948 main/binary-amd64/Packages
+ f2374c03e3ee13843eb85818fc0e9057            10093 main/binary-amd64/Packages.gz
+ 9b2bc88c9770bbd3d5c2eff51125abf9             9252 main/binary-amd64/Packages.xz
+ 4d31e934d9d426bfbbb00a19a3ab639c            30944 main/binary-arm64/Packages
+ d460863fbc3eb5dde53e4772bd1afb8d            10094 main/binary-arm64/Packages.gz
+ b1e85882a85aaabe7e5c5b3ca3ebaece             9252 main/binary-arm64/Packages.xz
+ f0c4f13d98c82db9803a1a19f1c341a8            61869 main/source/Sources
+ 829eba86c02fe87ccbdbf1da93700dfd            17131 main/source/Sources.gz
+ 1fcbdd6ef355b88fe54194bed7e59616            15136 main/source/Sources.xz
+SHA1:
+ 491f9ba27832e93e5549558a2a2487af4a11149a            30948 main/binary-amd64/Packages
+ 05b5bd6734fa88ba50ca76cfec74d32b89329fe9            10093 main/binary-amd64/Packages.gz
+ 7e84f7f3719c390513c54fe24aa65d9aa14a7a34             9252 main/binary-amd64/Packages.xz
+ 3df4bffc0c3482839931cdd46889696e9fec5b20            30944 main/binary-arm64/Packages
+ c49c669c9ea64a03319384f432980aff427de942            10094 main/binary-arm64/Packages.gz
+ e45b45283b1f033c2dcc6821b6e5ebeacbb3ff9c             9252 main/binary-arm64/Packages.xz
+ e1b3be1c6d633925a3e1d1ec700a7be40f5b51fb            61869 main/source/Sources
+ 744353e5cba20c9d43cf8bd21faef1edeeada5af            17131 main/source/Sources.gz
+ 99d1c1c803245bcd5db18e499e54137f9f1c5195            15136 main/source/Sources.xz
+SHA256:
+ b44641f76eb00f8f26f4ad66a3265173a2afacf8109d371fa580cc5e90e83260            30948 main/binary-amd64/Packages
+ 63c9d45faf45d611ea86688f74954c01bb40dfd232e45fc5a54c955ecded609a            10093 main/binary-amd64/Packages.gz
+ 56ead44a3a683813d6b6a018c931420bbb88a28f5f0995863b75c016f861e765             9252 main/binary-amd64/Packages.xz
+ fb64700ffb468c64f1ab7e0b180828211afa9ce6f946b1d14a2922ff15e68108            30944 main/binary-arm64/Packages
+ c11f11c33b7f0a33543832d49a568f676a19e294269b3f72b24c214a59147b5a            10094 main/binary-arm64/Packages.gz
+ 600eeff80b046db67d053ad69c2d0c7a91f25b94d63f475f0dd0a29464aa1d92             9252 main/binary-arm64/Packages.xz
+ 59cfa26d6249ae73a176f18a9fa7ab170a3bb1202c2ceb3eb056d01503b48bb5            61869 main/source/Sources
+ fa2b28495f0f03c18d4247b56fb0b6741f12b7549f5eddbb52074a7cedf0c231            17131 main/source/Sources.gz
+ cb5417990d5ed58dcd687fc9fe340af565c47c3c8fe5b2dca9fe0a266441eeb4            15136 main/source/Sources.xz
+SHA512:
+ 1e6570d419ededceeaeb2888b7c8349055092805119e795bf873aa96419172602d8358102e4962a687df3339a711cf006188a2b1cabad1eff0509e64b368aa27            30948 main/binary-amd64/Packages
+ cce5373cebe34b25787c8529ea2a2d3321a6cd640134dd8fbf5d560ad24c7a85bbb3a34db6c9a5ebe45afaef43310a1bc443044e08d52fa44d9b32f927180e5d            10093 main/binary-amd64/Packages.gz
+ 69b1480aea4cfedee115d06811461d4695ac7b6721c371c19370232fc4ddecbbcb61060dcb3152c7e80427fa1864fd195b5f15ae9749432c08f2c86bdd500d65             9252 main/binary-amd64/Packages.xz
+ d0fa1d3d75cd07502d6331f5e6ca1e28c558e48cd100fac516325896d30faebee0cda8c258b84e0d41fbaf6c5eee69c551699891a0755d47c794823f66a9fb1b            30944 main/binary-arm64/Packages
+ f519972884bed357a01ad25e325a4e20b108e6635f605bcd8b3bfea11d065dcb8b074cb69cc71f092210c35fe204dd645b2afa31175a808ea9845690c1d67263            10094 main/binary-arm64/Packages.gz
+ 78a67513c088d7a1b684cfa91afef50b9cc60b38aa34581c6c8575168fd0badfa18229e84743f82ae2456f61e8af7b9fccec16f57a57b5cada587025144ab438             9252 main/binary-arm64/Packages.xz
+ 621e5d4378eb576a38d3b1c5ddc19602b3d7aeac84b18f4fbd19dc5138d00b0b843dca36997f3478dcafd27a4272ff94d0df74d723758d7f63baad16acc6dabf            61869 main/source/Sources
+ 948bd47b805df4c7e07769a257bcee02ed83812f054feddb786bfa0a4b02b6066871f0d472bcd87ec07b181b9803e266b5caf5a60983f4194751b70e484366b4            17131 main/source/Sources.gz
+ f9f2422efc8000a8a891fdda73081d32b3f6109b671417c9a42d1984fd6b3394956375dfd456c88ac0a56ac3e9b242add91fe98f54a8e8ce26db1491e26f7661            15136 main/source/Sources.xz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQRfUn8MuXZLoK+ZuuX0pDC8nhCRpwUCayRkGQAKCRD0pDC8nhCR
+pwOGAQDu3CpdnRZhUpusEp+8eX1u16FA5BFmhLwzWiAtCipbIwD+JcXjeoPibkQL
+XMfhzJTtP/9+ZbzSKmZM2tEnYdalPAw=
+=1gYT
+-----END PGP SIGNATURE-----
