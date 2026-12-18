@@ -1,0 +1,4 @@
+# UnknownOS Desktop: compressed swap in RAM, faster than the SSD on small machines.
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

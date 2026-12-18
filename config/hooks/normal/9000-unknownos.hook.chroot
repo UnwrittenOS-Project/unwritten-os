@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+systemctl enable zramswap.service mbpfan.service tlp.service 2>/dev/null || true
+# Only the locales we use, generated once.
+sed -i 's/^# *\(en_US.UTF-8\)/\1/; s/^# *\(el_GR.UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+# The personal image: check that the Wi-Fi driver was really built.
+if dpkg -s broadcom-sta-dkms >/dev/null 2>&1; then
+    find /lib/modules -name 'wl.ko*' | grep -q . || { echo "wl module missing" >&2; exit 1; }
+fi

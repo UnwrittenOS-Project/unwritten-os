@@ -1,0 +1,15 @@
+*.iso
+*.sha256
+build.log
+.build/
+cache/
+chroot/
+binary/
+local/
+.flavour
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+config/package-lists/broadcom.list.chroot

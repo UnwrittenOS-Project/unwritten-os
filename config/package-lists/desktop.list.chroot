@@ -1,0 +1,61 @@
+# Kernel, firmware, boot
+linux-image-amd64
+intel-microcode
+firmware-linux-free
+firmware-misc-nonfree
+grub-efi-amd64
+efibootmgr
+
+# Live system and installer
+live-boot
+live-config
+live-config-systemd
+calamares
+calamares-settings-debian
+
+# Desktop: LXQt, nothing extra
+xserver-xorg-core
+xserver-xorg-input-libinput
+sddm
+lxqt-core
+lxqt-themes
+lxqt-policykit
+lxqt-powermanagement
+lxqt-config
+pcmanfm-qt
+qterminal
+featherpad
+lximage-qt
+breeze-icon-theme
+fonts-dejavu
+xdg-user-dirs
+gvfs
+udisks2
+
+# Network and sound
+network-manager
+nm-tray
+wpasupplicant
+iw
+ca-certificates
+pipewire-audio
+pavucontrol-qt
+bluez
+
+# Browser
+firefox-esr
+
+# Mac and laptop
+mbpfan
+zram-tools
+tlp
+
+# Basics
+sudo
+locales
+console-setup
+keyboard-configuration
+nano
+curl
+unzip
+bash-completion
