@@ -35,6 +35,10 @@ chroot and runs the keyboard and shortcut tests; give it test names, such as
 upstream's `tests/isolate.py`, which guards a desktop session the chroot does
 not have.
 
+`./stage-iso.sh` puts the desktop into the live image: the pinned packages,
+checked, with our `+unwritten` builds in place of the forked ones, go to
+`config/packages.chroot/`, where the image build takes them from.
+
 ## Licence
 
 Changes to Cutefish's repositories stay under their BSD-3-Clause licence, so

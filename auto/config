@@ -1,5 +1,5 @@
 #!/bin/sh
-# Unwritten OS: a very light Debian 13 with LXQt, for older laptops.
+# Unwritten OS: a very light Debian 13, for old and new computers.
 set -e
 
 lb config noauto \
@@ -17,6 +17,6 @@ lb config noauto \
     --iso-volume "Unwritten OS" \
     --iso-application "Unwritten OS" \
     --image-name unwritten-os \
-    --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=us" \
+    --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 keyboard-layouts=us hostname=unwritten" \
     "${@}"
 

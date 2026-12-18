@@ -1,0 +1,27 @@
+#!/bin/sh
+# Unwritten OS: on the live system, the login screen signs the live user in
+# by itself, and again after they log out. The file is written at boot into
+# the live system's memory, so a system installed from it never has it.
+# "noautologin" on the kernel command line turns this off.
+
+. /usr/lib/live/config.sh
+
+for _PARAMETER in ${LIVE_CONFIG_CMDLINE}; do
+	case "${_PARAMETER}" in
+		live-config.noautologin|noautologin) exit 0 ;;
+		live-config.username=*|username=*) LIVE_USERNAME="${_PARAMETER#*username=}" ;;
+	esac
+done
+
+if ! pkg_is_installed cutefish-dm || component_was_executed unwritten-login; then
+	exit 0
+fi
+echo -n " unwritten-login"
+
+cat > /etc/cutefish-dm.conf <<CONF
+[Autologin]
+User=${LIVE_USERNAME:-user}
+Relogin=true
+CONF
+
+touch /var/lib/live/config/unwritten-login

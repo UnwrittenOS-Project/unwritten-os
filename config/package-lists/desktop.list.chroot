@@ -13,20 +13,36 @@ live-config-systemd
 calamares
 calamares-settings-debian
 
-# Desktop: LXQt, nothing extra
-xserver-xorg-core
-xserver-xorg-input-libinput
-sddm
-lxqt-core
-lxqt-themes
-lxqt-policykit
-lxqt-powermanagement
-lxqt-config
-pcmanfm-qt
-qterminal
-featherpad
-lximage-qt
-breeze-icon-theme
+# Desktop: Cutefish, from config/packages.chroot (desktop/stage-iso.sh puts
+# the pinned packages and our own builds there). Not its meta package, which
+# would bring cutefish-release and name the system "Cutefish OS".
+cutefish-compositor
+cutefish-core
+cutefish-dm
+cutefish-framework
+cutefish-toolkit
+cutefish-qt-plugins
+xdg-desktop-portal-cutefish
+cutefish-settings
+cutefish-filemanager
+cutefish-terminal
+cutefish-text-editor
+cutefish-calculator
+cutefish-calendar
+cutefish-clock
+cutefish-disk-utility
+cutefish-preview
+cutefish-system-monitor
+cutefish-video-player
+cutefish-icon-theme
+cutefish-wallpapers
+sound-theme-freedesktop
+xwayland
+libgl1-mesa-dri
+qt6-wayland
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
 fonts-dejavu
 xdg-user-dirs
 gvfs
@@ -34,12 +50,10 @@ udisks2
 
 # Network and sound
 network-manager
-nm-tray
 wpasupplicant
 iw
 ca-certificates
 pipewire-audio
-pavucontrol-qt
 bluez
 
 # Browser
