@@ -1,13 +1,19 @@
-# Unwritten OS (draft)
+# Unwritten OS
 
-A very light Debian 13 ("trixie") with LXQt, made for older laptops such as the
-MacBook Air 2017. Built with Debian's own `live-build`; the ISO boots as a live
-system and installs with Calamares.
+A light Debian 13 ("trixie") system for old and new computers. Built with
+Debian's own `live-build`; the ISO boots as a live system and installs with
+Calamares.
+
+**Status:** in development. The image has not been built and released yet.
+For now it uses LXQt as a stand-in desktop; the desktop of Unwritten OS, based
+on Cutefish, is being prepared in [`desktop/`](desktop/README.md).
+
+Website: https://unwrittenos-project.github.io
 
 ## Build (needs root, about 4 GB of downloads and 10 GB of space)
 
 ```
-sudo apt install live-build
+sudo apt install live-build squashfs-tools xorriso
 sudo ./build.sh
 ```
 
@@ -27,4 +33,21 @@ Broadcom's licence, for example (section 2.3), makes whoever distributes the dri
 defend and indemnify Broadcom. Each user gets them from Debian and accepts the vendor's
 licence directly.
 
-Unwritten OS is not affiliated with or endorsed by Debian, LXQt, Apple, Broadcom or NVIDIA.
+## What is where
+
+| Path | What it is |
+|---|---|
+| `auto/`, `config/`, `build.sh` | The live-build configuration of the ISO |
+| `config/includes.chroot/usr/local/bin/unwritten-drivers` | The drivers-on-request tool |
+| [`desktop/`](desktop/README.md) | The desktop: a light fork of Cutefish, pinned and built in a chroot |
+| [`brand/`](brand/README.md) | Logo, boot animation and contributors image, with the scripts that make them |
+
+## Licence
+
+Unwritten OS's own code and artwork are under the GNU General Public License,
+version 3 ([LICENSE](LICENSE)). Our changes to Cutefish live in forks of its
+repositories and keep Cutefish's BSD-3-Clause licence, so they can go back to it.
+
+Unwritten OS is not affiliated with or endorsed by Debian, Cutefish, LXQt, Apple,
+Broadcom or NVIDIA. Debian is a registered trademark of Software in the Public
+Interest, Inc.
