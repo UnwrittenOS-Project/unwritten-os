@@ -3,7 +3,8 @@
 # committed HEAD of each checkout in src/. Run as root:
 #   sudo ./build.sh                       # cutefish-compositor and settings
 #   sudo ./build.sh cutefish-compositor   # just this one
-# The .deb files land in src/packaging/out/debian/.
+# The .deb files land in src/packaging/out/debian/, versioned ...+unwritten1
+# so they sort after the Cutefish packages of the same commit.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -14,7 +15,7 @@ ROOT="$HERE/chroot"
 (( $# )) || set -- cutefish-compositor settings
 
 systemd-nspawn --quiet --directory="$ROOT" --bind="$HERE/src:/src" \
-  --chdir=/src/packaging debian/build.sh --snapshot "$@"
+  --chdir=/src/packaging debian/build.sh --snapshot --suffix unwritten1 "$@"
 
 # Give the results back to the user who ran sudo.
 chown -R "${SUDO_UID:-0}:${SUDO_GID:-0}" "$HERE/src/packaging/out"
