@@ -10,6 +10,12 @@ efibootmgr
 live-boot
 live-config
 live-config-systemd
+# live-config makes the live user only with user-setup, and skips it silently
+# without; both are Recommends of live-config, which the build leaves out.
+user-setup
+live-tools
+# initramfs-tools compresses with zstd, and falls back to gzip without it.
+zstd
 calamares
 calamares-settings-debian
 # xhost: the installer's launcher lets it, as root, onto the desktop through XWayland
