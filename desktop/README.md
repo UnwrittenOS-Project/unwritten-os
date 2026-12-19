@@ -35,6 +35,10 @@ chroot and runs the keyboard and shortcut tests; give it test names, such as
 upstream's `tests/isolate.py`, which guards a desktop session the chroot does
 not have.
 
+`sudo ./test-settings.sh` does the same for the Settings app's working tree,
+running the About page's tests; give it another part of a test name to run
+others.
+
 `./stage-iso.sh` puts the desktop into the live image: the pinned packages,
 checked, with our `+unwritten` builds in place of the forked ones, go to
 `config/packages.chroot/`, where the image build takes them from.
