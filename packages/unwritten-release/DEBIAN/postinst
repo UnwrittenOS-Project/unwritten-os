@@ -1,0 +1,26 @@
+#!/bin/sh
+# Puts Unwritten OS's os-release and login prompt in place of Debian's, which
+# are diverted to *.debian so that an update of base-files keeps ours.
+set -e
+
+FILES="/usr/lib/os-release /etc/issue /etc/issue.net"
+
+if [ "$1" = configure ]; then
+    for file in $FILES; do
+        owner="$(dpkg-divert --listpackage "$file")"
+        if [ "$owner" = unwritten ]; then
+            # Systems from the first ISOs diverted these in a build hook, as
+            # package "unwritten": this package takes the diversion over.
+            dpkg-divert --package unwritten --no-rename --remove "$file" >/dev/null
+            dpkg-divert --package unwritten-release --no-rename --divert "$file.debian" --add "$file" >/dev/null
+        elif [ -z "$owner" ]; then
+            dpkg-divert --package unwritten-release --rename --divert "$file.debian" --add "$file" >/dev/null
+        fi
+    done
+    cp /usr/share/unwritten/os-release /usr/lib/os-release
+    cp /usr/share/unwritten/issue /etc/issue
+    cp /usr/share/unwritten/issue.net /etc/issue.net
+    # live-build leaves a copy of Debian's os-release in /etc, which programs
+    # read first; base-files ships a link to /usr/lib/os-release.
+    ln -sfn ../usr/lib/os-release /etc/os-release
+fi

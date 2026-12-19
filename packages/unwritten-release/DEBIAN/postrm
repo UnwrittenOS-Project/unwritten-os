@@ -1,0 +1,14 @@
+#!/bin/sh
+# Gives Debian its os-release and login prompt back.
+set -e
+
+FILES="/usr/lib/os-release /etc/issue /etc/issue.net"
+
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    for file in $FILES; do
+        if [ "$(dpkg-divert --listpackage "$file")" = unwritten-release ]; then
+            rm -f "$file"
+            dpkg-divert --package unwritten-release --rename --remove "$file" >/dev/null
+        fi
+    done
+fi

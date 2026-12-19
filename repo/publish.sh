@@ -1,7 +1,8 @@
 #!/bin/bash
-# Puts the desktop's packages into the Unwritten OS APT archive and signs it:
-# the same packages the ISO takes, from config/packages.chroot/ (fill it with
-# desktop/stage-iso.sh first). The archive is a checkout of
+# Puts our packages into the Unwritten OS APT archive and signs it: the
+# desktop's, the same the ISO takes, from config/packages.chroot/ (fill it
+# with desktop/stage-iso.sh first), and our own from packages/out/ (built by
+# packages/build.sh). The archive is a checkout of
 # UnwrittenOS-Project/apt, served by GitHub Pages; nothing is pushed here.
 # No root needed; gpg asks for the archive key's passphrase:
 #   repo/publish.sh                 # into ~/unwrittenos-apt
@@ -20,7 +21,7 @@ POOL="pool/main"
 DIST="dists/$SUITE"
 
 shopt -s nullglob
-debs=("$HERE"/config/packages.chroot/*.deb)
+debs=("$HERE"/config/packages.chroot/*.deb "$HERE"/packages/out/*.deb)
 (( ${#debs[@]} )) || { echo "No packages in config/packages.chroot: run desktop/stage-iso.sh first." >&2; exit 1; }
 [[ -f "$ARCHIVE/unwritten-archive-keyring.gpg" ]] \
   || { echo "$ARCHIVE is not the archive checkout (no unwritten-archive-keyring.gpg)." >&2; exit 1; }

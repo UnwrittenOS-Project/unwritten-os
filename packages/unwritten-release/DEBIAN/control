@@ -1,0 +1,12 @@
+Package: unwritten-release
+Version: 1
+Architecture: all
+Maintainer: Unwritten OS <204489706+frs49@users.noreply.github.com>
+Depends: base-files
+Section: admin
+Priority: important
+Homepage: https://unwrittenos-project.github.io/
+Description: Unwritten OS's name and version
+ The system's os-release and the console's login prompt: what programs,
+ Settings' About page and the installer show as the system's name. Debian's
+ own files stay beside them, diverted, and come back when this is removed.
