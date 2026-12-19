@@ -4,3 +4,6 @@
 /__pycache__/
 # Full-size idea images are rebuilt by wallpaper.py; the sheet and SVGs stay.
 /wallpaper-ideas/[0-9]-*.png
+
+# Scratch files of bootmenu.py.
+/out/bootmenu/

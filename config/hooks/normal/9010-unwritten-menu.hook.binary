@@ -1,0 +1,10 @@
+#!/bin/sh
+# Unwritten OS: the boot menus name the system, not "Live system (amd64)".
+# Binary hooks run in the image's directory.
+set -e
+for file in boot/grub/*.cfg isolinux/*.cfg; do
+    [ -f "$file" ] || continue
+    sed -i -e 's/Live system/Unwritten OS/g' \
+           -e 's/Unwritten OS (amd64 fail-safe mode)/Unwritten OS (fail-safe mode)/g' \
+           -e 's/Unwritten OS (amd64)/Unwritten OS/g' "$file"
+done

@@ -16,6 +16,7 @@
 /config/hooks/live/
 /config/hooks/normal/*
 !/config/hooks/normal/9000-unwritten.hook.chroot
+!/config/hooks/normal/9010-unwritten-menu.hook.binary
 /config/package-lists/live.list.chroot
 /binary.modified_timestamps
 /chroot.files
