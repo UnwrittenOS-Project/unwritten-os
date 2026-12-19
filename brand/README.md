@@ -11,6 +11,7 @@ DejaVu Sans Mono like its sibling UnknownOS. Each script rebuilds its files.
 | `wallpaper.py` | Wallpaper ideas in `wallpaper-ideas/sheet.html`; with `final`, the chosen one, blue ink spreading in the dark: `final/wallpaper.jpg` (3840x2160), which the live image puts in place of Cutefish's default |
 | `plymouth.py` | The boot splash: the dark animation played by Plymouth (the name typed at the same times, then the cursor blinking while the system loads, and a disk password prompt), written to `config/includes.chroot/usr/share/plymouth/themes/unwritten/` |
 | `bootmenu.py` | The live image's boot menus: the background with the mark and the name, for GRUB (800x600) and syslinux (640x480), and their colours, written to `config/bootloaders/` |
+| `installer.py` | The installer's branding: Calamares with the name, the mark, our colours and a slide, Debian's settings with our branding, and the EFI directory kept as Debian's for Secure Boot, written to `config/includes.chroot/` |
 | `logo.py` | The first, plain wordmark ideas: `logo-ideas/sheet.html` |
 
 They need ImageMagick, ffmpeg and Google Chrome (headless, to draw the SVGs).
