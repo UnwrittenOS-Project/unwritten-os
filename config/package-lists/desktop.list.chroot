@@ -86,3 +86,59 @@ pciutils
 mokutil
 unzip
 bash-completion
+usbutils
+file
+xz-utils
+zip
+psmisc
+man-db
+
+# Packages that are only Recommends elsewhere, which the build leaves out,
+# and that a working system needs.
+# Installing offline, with Secure Boot or on BIOS computers.
+shim-signed
+grub-efi-amd64-signed
+grub-efi-amd64-bin
+grub-pc-bin
+# Encrypted disks, time, users and groups.
+systemd-cryptsetup
+systemd-timesyncd
+libnss-systemd
+# Sound without gaps, and on laptops that need UCM profiles to have any.
+rtkit
+alsa-ucm-conf
+# Graphics and video decoding on the GPU.
+mesa-vulkan-drivers
+mesa-va-drivers
+intel-media-va-driver
+# Icons in Qt and GTK applications, the installer's included; accessibility.
+qt6-svg-plugins
+librsvg2-common
+at-spi2-core
+# GTK applications' menus in Cutefish's menu bar.
+appmenu-gtk3-module
+# Hotspot and connection sharing in Settings.
+dnsmasq-base
+publicsuffix
+# Intel thermal control; AppArmor, as on Debian.
+thermald
+apparmor
+# Fonts metric-compatible with common document fonts.
+fonts-liberation
+# Phones: Android (MTP) and iPhone.
+libmtp-runtime
+usbmuxd
+
+# A developer's basics.
+git
+openssh-client
+build-essential
+python3
+python3-venv
+python3-pip
+wget
+jq
+ripgrep
+htop
+tree
+bind9-dnsutils
