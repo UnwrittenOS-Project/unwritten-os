@@ -12,3 +12,12 @@
 /config/common
 /config/source
 /config/packages.chroot/
+# Made by lb config and lb build.
+/config/hooks/live/
+/config/hooks/normal/*
+!/config/hooks/normal/9000-unwritten.hook.chroot
+/config/package-lists/live.list.chroot
+/binary.modified_timestamps
+/chroot.files
+/chroot.packages.*
+/unwritten-os-amd64.*

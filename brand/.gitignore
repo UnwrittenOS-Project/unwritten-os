@@ -1,3 +1,6 @@
 # Frames are rebuilt by boot.py; the full-size image by contrib.py.
 /out/frames_*/
 /out/contributors.png
+/__pycache__/
+# Full-size idea images are rebuilt by wallpaper.py; the sheet and SVGs stay.
+/wallpaper-ideas/[0-9]-*.png
