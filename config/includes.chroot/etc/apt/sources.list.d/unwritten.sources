@@ -1,0 +1,7 @@
+# Unwritten OS's own packages: the desktop, built and tested by the project.
+# Debian's packages come from Debian (debian.sources).
+Types: deb
+URIs: https://unwrittenos-project.github.io/apt
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/unwritten-archive-keyring.gpg

@@ -1,0 +1,14 @@
+# The desktop comes from Unwritten OS's archive only. Cutefish's nightly
+# builds carry newer versions than ours and would replace our fixes, so a
+# desktop package from anywhere else is never installed.
+Package: cutefish-* xdg-desktop-portal-cutefish
+Pin: origin unwrittenos-project.github.io
+Pin-Priority: 990
+
+Package: cutefish-* xdg-desktop-portal-cutefish
+Pin: release o=Cutefish
+Pin-Priority: -1
+
+Package: cutefish-* xdg-desktop-portal-cutefish
+Pin: release o=Debian
+Pin-Priority: -1
