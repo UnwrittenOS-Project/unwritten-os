@@ -38,11 +38,51 @@ need_net() {
     sudo apt-get update
 }
 
+# The key DKMS signs the drivers it builds with, for Secure Boot.
+MOK=/var/lib/dkms/mok.pub
+
+secure_boot_on() {
+    command -v mokutil >/dev/null && mokutil --sb-state 2>/dev/null | grep -q 'SecureBoot enabled'
+}
+
+# mokutil --test-key says "<file> is not enrolled" until the key is.
+key_not_enrolled() {
+    mokutil --test-key "$MOK" 2>/dev/null | grep -q 'is not enrolled'
+}
+
 secure_boot_note() {
-    if command -v mokutil >/dev/null && mokutil --sb-state 2>/dev/null | grep -q enabled; then
-        echo "Secure Boot is on: the system will ask you to set a password for a new key."
-        echo "After the reboot, choose 'Enroll MOK' and type that password, or the driver will not load."
+    if secure_boot_on; then
+        echo "Secure Boot is on. The driver is signed with a key of this computer's own,"
+        echo "which the computer must be told to trust once, after the install."
     fi
+}
+
+# Under Secure Boot the firmware loads only drivers signed with a key it
+# trusts: DKMS's key is enrolled through shim's MokManager at the next boot.
+enroll_key() {
+    secure_boot_on || return 0
+    if [ ! -f "$MOK" ]; then
+        echo "Secure Boot is on, but DKMS made no key ($MOK): the driver may not load."
+        return 0
+    fi
+    if ! key_not_enrolled; then
+        echo "Secure Boot is on and this computer trusts the driver's key already."
+        return 0
+    fi
+    echo
+    echo "Secure Boot is on: the computer must trust the driver's key, or the driver will not load."
+    echo "The command is:"
+    echo
+    echo "    sudo mokutil --import $MOK"
+    echo
+    echo "It asks for a one-time password. Then, at the next restart, a blue screen appears:"
+    echo "  1. choose 'Enroll MOK', then 'Continue', then 'Yes',"
+    echo "  2. type that one-time password,"
+    echo "  3. choose 'Reboot'."
+    echo "If the blue screen is missed, run the command again and restart."
+    ask "Run it now?" || return 0
+    sudo mokutil --import "$MOK"
+    echo "Done. Restart the computer and enroll the key on the blue screen."
 }
 
 check_broadcom() {
@@ -57,6 +97,11 @@ check_broadcom() {
     need_net
     secure_boot_note
     sudo apt-get install -y "linux-headers-$(uname -r)" broadcom-sta-dkms
+    if secure_boot_on && [ -f "$MOK" ] && key_not_enrolled; then
+        enroll_key
+        echo "After the restart, Wi-Fi networks appear in the network icon."
+        return 0
+    fi
     sudo modprobe -r b44 b43 b43legacy ssb brcmsmac bcma 2>/dev/null || true
     sudo modprobe wl
     echo "Done. Wi-Fi networks should now appear in the network icon."
@@ -80,6 +125,7 @@ check_nvidia() {
     fi
     secure_boot_note
     sudo apt-get install -y "linux-headers-$(uname -r)" nvidia-driver firmware-misc-nonfree
+    enroll_key
     echo "Done. Restart the computer to use the NVIDIA driver."
 }
 
