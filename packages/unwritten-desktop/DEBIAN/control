@@ -1,0 +1,18 @@
+Package: unwritten-desktop
+Version: 1
+Architecture: all
+Maintainer: Unwritten OS <204489706+frs49@users.noreply.github.com>
+Depends: unwritten-release,
+ cutefish-calculator, cutefish-calendar, cutefish-clock, cutefish-compositor,
+ cutefish-core, cutefish-disk-utility, cutefish-dm, cutefish-filemanager,
+ cutefish-framework, cutefish-icon-theme, cutefish-preview,
+ cutefish-qt-plugins, cutefish-settings, cutefish-system-monitor,
+ cutefish-terminal, cutefish-text-editor, cutefish-toolkit,
+ cutefish-video-player, cutefish-wallpapers, xdg-desktop-portal-cutefish
+Section: metapackages
+Priority: optional
+Homepage: https://unwrittenos-project.github.io/
+Description: Unwritten OS's desktop, all of it
+ Depends on every package of Unwritten OS's own: the desktop and the
+ system's name. A package the system gains in an update comes in a new
+ version of this one, so that an ordinary upgrade brings it.

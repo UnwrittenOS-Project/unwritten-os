@@ -40,5 +40,14 @@ for name in "${FORKED[@]}"; do
   cp "$deb" "$DEST/"
 done
 
+# Our own packages (../packages), the newest build of each.
+for dir in "$HERE"/../packages/*/; do
+  [[ -f "$dir/DEBIAN/control" ]] || continue
+  name="$(basename "$dir")"
+  deb="$(ls -1 "$HERE/../packages/out/${name}"_*.deb 2>/dev/null | sort -V | tail -n1)"
+  [[ -n "$deb" ]] || { echo "No build of $name: run packages/build.sh" >&2; exit 1; }
+  cp "$deb" "$DEST/"
+done
+
 ls -1 "$DEST"
 echo "$(ls -1 "$DEST" | wc -l) packages in config/packages.chroot"
