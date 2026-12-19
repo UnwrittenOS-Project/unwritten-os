@@ -1,7 +1,15 @@
 #!/bin/sh
-# Unwritten OS: installs proprietary drivers on request, from Debian's own non-free archive.
-# The images never carry them: each user gets them from Debian directly, only if their
-# hardware needs them. Supported for now: Broadcom Wi-Fi (wl) and NVIDIA graphics.
+# Unwritten OS: checks for hardware that needs something extra, and sets it up
+# on request: proprietary drivers from Debian's own non-free archive, and fan
+# control for Apple computers. The images never carry the proprietary drivers:
+# each user gets them from Debian directly, only if their hardware needs them.
+#
+#   unwritten-drivers                      asks which checks to run
+#   unwritten-drivers broadcom nvidia      runs these checks
+#   unwritten-drivers all                  runs every check
+#
+# Checks: broadcom (Broadcom Wi-Fi, wl), nvidia (NVIDIA graphics),
+# mac-fan (fan control on Apple computers, mbpfan).
 set -e
 DOC=/usr/share/doc/unwritten-os
 
@@ -13,11 +21,16 @@ has_broadcom() {
 has_nvidia() {
     lspci -nn | grep -iE 'vga|3d|display' | grep -qi '10de:'
 }
+# An Apple computer whose fans the System Management Controller exposes.
+has_mac_fans() {
+    grep -qi '^Apple' /sys/class/dmi/id/sys_vendor 2>/dev/null &&
+        ls /sys/devices/platform/applesmc.768/fan*_input >/dev/null 2>&1
+}
 
 ask() {
     printf '%s [y/N] ' "$1"
-    read answer
-    case "$answer" in y|Y|yes) return 0 ;; *) return 1 ;; esac
+    read -r answer
+    case "$answer" in y|Y|yes|Yes) return 0 ;; *) return 1 ;; esac
 }
 
 need_net() {
@@ -32,7 +45,13 @@ secure_boot_note() {
     fi
 }
 
-install_broadcom() {
+check_broadcom() {
+    echo "== Broadcom Wi-Fi"
+    if ! has_broadcom; then
+        echo "No Broadcom card that needs the proprietary driver."
+        return 0
+    fi
+    echo "A Broadcom card that needs the proprietary driver (wl) was found."
     cat "$DOC/broadcom-notice.txt"
     ask "Install the Broadcom Wi-Fi driver?" || return 0
     need_net
@@ -43,7 +62,13 @@ install_broadcom() {
     echo "Done. Wi-Fi networks should now appear in the network icon."
 }
 
-install_nvidia() {
+check_nvidia() {
+    echo "== NVIDIA graphics"
+    if ! has_nvidia; then
+        echo "No NVIDIA graphics card."
+        return 0
+    fi
+    echo "An NVIDIA graphics card was found."
     cat "$DOC/nvidia-notice.txt"
     ask "Install the NVIDIA graphics driver?" || return 0
     need_net
@@ -58,7 +83,66 @@ install_nvidia() {
     echo "Done. Restart the computer to use the NVIDIA driver."
 }
 
-found=no
-if has_broadcom; then found=yes; echo "== Broadcom Wi-Fi card found"; install_broadcom; fi
-if has_nvidia;   then found=yes; echo "== NVIDIA graphics card found"; install_nvidia; fi
-[ "$found" = yes ] || echo "This computer needs no proprietary drivers."
+check_mac_fan() {
+    echo "== Fan control for Apple computers (mbpfan)"
+    if ! has_mac_fans; then
+        echo "Not an Apple computer with controllable fans; not needed."
+        return 0
+    fi
+    if systemctl is-enabled --quiet mbpfan.service 2>/dev/null; then
+        echo "Fan control is on."
+        ask "Turn it off?" || return 0
+        sudo systemctl disable --now mbpfan.service
+        echo "Done. The computer's own controller handles the fans again."
+        return 0
+    fi
+    echo "An Apple computer: mbpfan keeps it cooler and its fans steadier under load."
+    ask "Turn on fan control?" || return 0
+    sudo systemctl enable --now mbpfan.service
+    echo "Done. Fan control is on, now and after every restart."
+}
+
+run_check() {
+    case "$1" in
+        broadcom) check_broadcom ;;
+        nvidia) check_nvidia ;;
+        mac-fan) check_mac_fan ;;
+        *) echo "Unknown check: $1 (checks: broadcom, nvidia, mac-fan, all)" >&2; return 1 ;;
+    esac
+}
+
+choose() {
+    echo "Unwritten OS drivers: which checks should run?"
+    echo "  1) Broadcom Wi-Fi"
+    echo "  2) NVIDIA graphics"
+    echo "  3) Fan control for Apple computers (mbpfan)"
+    echo "  a) All of them"
+    echo "  q) Quit"
+    printf 'Choose one or more, such as "1 3": '
+    read -r picks
+    CHECKS=""
+    for pick in $(echo "$picks" | tr ',' ' '); do
+        case "$pick" in
+            1) CHECKS="$CHECKS broadcom" ;;
+            2) CHECKS="$CHECKS nvidia" ;;
+            3) CHECKS="$CHECKS mac-fan" ;;
+            a|A) CHECKS="broadcom nvidia mac-fan" ;;
+            q|Q) exit 0 ;;
+            *) echo "Unknown choice: $pick" >&2; exit 1 ;;
+        esac
+    done
+    [ -n "$CHECKS" ] || { echo "Nothing chosen."; exit 0; }
+}
+
+if [ $# -eq 0 ]; then
+    choose
+elif [ "$1" = all ]; then
+    CHECKS="broadcom nvidia mac-fan"
+else
+    CHECKS="$*"
+fi
+
+for check in $CHECKS; do
+    run_check "$check"
+    echo
+done

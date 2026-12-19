@@ -20,13 +20,15 @@ sudo ./build.sh
 ## Proprietary drivers
 
 The image has no proprietary drivers, because most computers don't need them. Run
-`unwritten-drivers` once, with internet: it checks the hardware and offers only what
-that computer needs, downloaded from Debian's own non-free archive.
+`unwritten-drivers` once, with internet: it asks which checks to run (or takes them
+by name: `broadcom`, `nvidia`, `mac-fan`, `all`), checks the hardware and offers only
+what that computer needs, downloaded from Debian's own non-free archive.
 
 | Hardware | Driver (Debian package) | Without it |
 |---|---|---|
 | Broadcom Wi-Fi (e.g. MacBooks) | `broadcom-sta-dkms` | no Wi-Fi: use a cable or USB tethering once |
 | NVIDIA graphics | `nvidia-driver` (checked with `nvidia-detect`) | free `nouveau` driver, slower |
+| Apple computer fans | `mbpfan`, in the image but off until turned on here | the computer's own fan controller |
 
 Why they are not in the image: Unwritten OS does not redistribute proprietary drivers.
 Broadcom's licence, for example (section 2.3), makes whoever distributes the driver

@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
-systemctl enable zramswap.service mbpfan.service 2>/dev/null || true
+systemctl enable zramswap.service 2>/dev/null || true
+# mbpfan enables itself and restarts every second where there are no Apple
+# fans; unwritten-drivers turns it on for Apple computers.
+systemctl disable mbpfan.service
 # The login screen: its package leaves it off, for systems it is added to.
 systemctl enable cutefish-dm.service
 # English only by default; other languages are added from the settings when wanted.
