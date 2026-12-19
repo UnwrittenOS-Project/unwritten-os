@@ -1,8 +1,0 @@
-# Unwritten OS: the installed system's APT sources, in place of Debian's
-# sources-final step (see /usr/share/unwritten/calamares-sources).
----
-type:       "job"
-name:       "unwritten-sources"
-interface:  "process"
-command:    "/usr/share/unwritten/calamares-sources"
-timeout:    600

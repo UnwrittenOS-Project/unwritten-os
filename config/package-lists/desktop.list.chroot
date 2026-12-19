@@ -16,10 +16,6 @@ user-setup
 live-tools
 # initramfs-tools compresses with zstd, and falls back to gzip without it.
 zstd
-calamares
-calamares-settings-debian
-# xhost: the installer's launcher lets it, as root, onto the desktop through XWayland
-x11-xserver-utils
 
 # Boot splash: the theme is ours (config/includes.chroot, from brand/plymouth.py)
 plymouth

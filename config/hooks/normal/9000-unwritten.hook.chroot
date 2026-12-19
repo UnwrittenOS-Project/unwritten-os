@@ -20,6 +20,14 @@ dpkg-divert --package unwritten --rename --divert /usr/share/backgrounds/cutefis
 ln -sf ../unwritten/ink-in-water.jpg /usr/share/backgrounds/cutefishos/default.jpg
 # The system's name, os-release and the console's login prompt, comes with
 # the unwritten-release package (packages/), so updates can change it.
+# The installer's launcher entries: a .desktop file cannot read os-release,
+# so their name is set here; the installer itself takes it from os-release.
+for entry in /usr/share/applications/cutefish-installer.desktop /etc/xdg/autostart/cutefish-installer.desktop; do
+    [ -f "$entry" ] || continue
+    sed -i -e '/^Name\[/d' -e '/^Comment\[/d' \
+        -e 's/^Name=.*/Name=Install Unwritten OS/' \
+        -e 's/^Comment=.*/Comment=Install Unwritten OS on this computer/' "$entry"
+done
 # The boot splash: our theme, in the initramfs of the live system and of the
 # systems installed from it.
 plymouth-set-default-theme unwritten

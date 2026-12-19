@@ -12,13 +12,12 @@ OURS="$HERE/src/packaging/out/debian"
 DEST="$HERE/../config/packages.chroot"
 
 # Built by us, from our branches.
-FORKED=(cutefish-compositor cutefish-settings)
+FORKED=(cutefish-compositor cutefish-settings cutefish-installer)
 # Not in Unwritten OS: the meta package and cutefish-release (it names the
 # system "Cutefish OS"), desktop control for AI agents, a second web browser,
-# Cutefish's installer (we use Calamares), a build-only package, and the
-# boot splash (ours comes with the branding).
+# a build-only package, and the boot splash (ours comes with the branding).
 SKIP=(cutefish-desktop cutefish-release cutefish-computer-use cutefish-webkit
-      cutefish-installer cutefish-ghostty-vt-dev cutefish-plymouth-theme)
+      cutefish-ghostty-vt-dev cutefish-plymouth-theme)
 
 (cd "$PIN" && sed 's#  .*/#  #' SHA256SUMS | sha256sum -c --quiet)
 
