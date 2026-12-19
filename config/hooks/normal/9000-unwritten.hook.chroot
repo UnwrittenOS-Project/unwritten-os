@@ -24,6 +24,9 @@ for file in /usr/lib/os-release /etc/issue /etc/issue.net; do
     dpkg-divert --package unwritten --rename --divert "$file.debian" --add "$file"
 done
 cp /usr/share/unwritten/os-release /usr/lib/os-release
+# live-build puts a copy of Debian's os-release in /etc, which is read first;
+# it goes back to being a link, as base-files ships it.
+ln -sf ../usr/lib/os-release /etc/os-release
 cp /usr/share/unwritten/issue /etc/issue
 cp /usr/share/unwritten/issue.net /etc/issue.net
 # The boot splash: our theme, in the initramfs of the live system and of the
