@@ -93,7 +93,9 @@ Presentation
 
 # Debian's settings.conf with our branding.
 SETTINGS = """# Unwritten OS: Debian's Calamares settings (calamares-settings-debian),
-# with our branding. Made by brand/installer.py.
+# with our branding, and unwritten-sources in place of sources-final, which
+# leaves out contrib and non-free (the step is in config/includes.chroot:
+# usr/lib/calamares/modules/unwritten-sources). Made by brand/installer.py.
 ---
 modules-search: [ local, /usr/lib/calamares/modules ]
 oem-setup: false
@@ -135,7 +137,7 @@ sequence:
   - initramfs
   - dpkg-unsafe-io-undo
   - sources-media-unmount
-  - sources-final
+  - unwritten-sources
   - umount
 - show:
   - finished

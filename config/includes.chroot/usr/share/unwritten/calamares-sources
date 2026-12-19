@@ -1,0 +1,46 @@
+#!/bin/sh
+# Unwritten OS: writes the installed system's APT sources, Debian 13 with
+# every component, so the drivers unwritten-drivers offers (Broadcom Wi-Fi,
+# NVIDIA: contrib and non-free) can be installed. Debian's own step,
+# sources-final, leaves contrib and non-free out.
+#
+# Calamares runs it on the live system, as root, after the install medium's
+# sources are gone (the unwritten-sources step). It finds the installed
+# system as Debian's steps do, by the proc mount Calamares makes in it.
+set -eu
+
+ROOT=$(mount | awk '$3 ~ /calamares/ && $3 ~ /\/proc$/ { sub("/proc$", "", $3); print $3; exit }')
+if [ -z "$ROOT" ] || [ ! -d "$ROOT/etc/apt" ]; then
+    echo "unwritten-sources: the installed system was not found" >&2
+    exit 1
+fi
+
+COMPONENTS="main contrib non-free non-free-firmware"
+KEYRING=/usr/share/keyrings/debian-archive-keyring.gpg
+
+mkdir -p "$ROOT/etc/apt/sources.list.d"
+cat > "$ROOT/etc/apt/sources.list.d/debian.sources" <<SOURCES
+# Debian 13 (trixie), which Unwritten OS is based on. contrib and non-free
+# hold drivers that unwritten-drivers offers.
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: $COMPONENTS
+Signed-By: $KEYRING
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+Components: $COMPONENTS
+Signed-By: $KEYRING
+SOURCES
+
+# Every source is in debian.sources; the old file only points there.
+echo "# Unwritten OS keeps its APT sources in /etc/apt/sources.list.d/debian.sources." \
+    > "$ROOT/etc/apt/sources.list"
+rm -f "$ROOT/etc/apt/sources.list.d/base.list" "$ROOT/etc/apt/sources.list.d/debian-live-media.list"
+
+# Without a network the package lists stay empty until the first update.
+if ! chroot "$ROOT" apt-get update; then
+    echo "unwritten-sources: apt-get update failed; the system updates them when online" >&2
+fi
