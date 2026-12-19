@@ -24,10 +24,11 @@ systemd-nspawn --quiet --directory="$ROOT" --bind="$HERE/src:/src" \
     cmake --build /src/build/settings-tests --parallel "$(nproc)" \
       --target settings-logic-tests settings-scenario-tests
     # Each test gets its own session bus from the tests'"'"' launcher, and a
-    # fresh home and runtime directory from here.
+    # fresh home and runtime directory from here. The language is a session'"'"'s:
+    # without one ICU sorts as POSIX, every capital before every small letter.
     scratch="$(mktemp -d)"
     mkdir -m 700 "$scratch/home" "$scratch/runtime"
-    HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime" \
+    LANG=en_US.UTF-8 HOME="$scratch/home" XDG_RUNTIME_DIR="$scratch/runtime" \
       ctest --test-dir /src/build/settings-tests -L "logic|scenario" -R "$FILTER" --output-on-failure
   ' && status=0 || status=$?
 
