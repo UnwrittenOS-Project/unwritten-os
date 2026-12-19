@@ -1,0 +1,95 @@
+# Unwritten OS boot splash, made by brand/plymouth.py: edit that, not this.
+# The dark boot animation: the cursor blinks, types the name, and blinks
+# while the system loads. Drawn for 1920x1080 and scaled to the screen.
+
+Window.SetBackgroundTopColor(0.043, 0.043, 0.051);
+Window.SetBackgroundBottomColor(0.043, 0.043, 0.051);
+
+scale = Math.Min(Window.GetWidth() / 1920, Window.GetHeight() / 1080);
+fun Scaled(image) {
+    return image.Scale(Math.Int(image.GetWidth() * scale + 0.5), Math.Int(image.GetHeight() * scale + 0.5));
+}
+
+# Where the line of text sits: centred, as in the animation.
+line.x = Window.GetX() + (Window.GetWidth() - 861 * scale) / 2;
+line.y = Window.GetY() + Window.GetHeight() / 2 - 110 * scale + 110 * 0.36 * scale;
+
+count = 12;
+times[1] = 1.000;
+times[2] = 1.132;
+times[3] = 1.271;
+times[4] = 1.436;
+times[5] = 1.568;
+times[6] = 1.704;
+times[7] = 1.845;
+times[8] = 1.958;
+times[9] = 2.094;
+times[10] = 2.238;
+times[11] = 2.458;
+times[12] = 2.613;
+for (i = 1; i <= count; i++)
+    text[i] = Scaled(Image("text-" + i + ".png"));
+text_sprite = Sprite();
+text_sprite.SetPosition(line.x, line.y, 1);
+text_sprite.SetOpacity(0);
+
+cursor_sprite = Sprite(Scaled(Image("cursor.png")));
+cursor_top = line.y + (110 - 80.3) * scale;
+
+# The disk password, on the line below: a prompt, a dot for each character.
+prompt_sprite = Sprite(Scaled(Image("prompt.png")));
+prompt_sprite.SetPosition(line.x, line.y + 143 * scale * 1.2, 1);
+prompt_sprite.SetOpacity(0);
+bullet_image = Scaled(Image("bullet.png"));
+bullets_shown = 0;
+asking = 0;
+
+fun ShowBullets(n) {
+    for (i = 0; i < n || i < bullets_shown; i++) {
+        if (!bullet_sprite[i]) {
+            bullet_sprite[i] = Sprite(bullet_image);
+            bullet_sprite[i].SetPosition(line.x + i * bullet_image.GetWidth() * 1.8,
+                                         line.y + 143 * scale * 1.2 + 44 * scale * 1.3, 1);
+        }
+        if (i < n) bullet_sprite[i].SetOpacity(1);
+        else bullet_sprite[i].SetOpacity(0);
+    }
+    bullets_shown = n;
+}
+
+fun DisplayPassword(prompt, bullets) {
+    asking = 1;
+    prompt_sprite.SetOpacity(1);
+    ShowBullets(bullets);
+}
+
+fun DisplayNormal() {
+    asking = 0;
+    prompt_sprite.SetOpacity(0);
+    ShowBullets(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(DisplayPassword);
+Plymouth.SetDisplayNormalFunction(DisplayNormal);
+
+# Plymouth calls this 50 times a second.
+frame = 0;
+fun Refresh() {
+    frame++;
+    t = frame / 50;
+    typed = 0;
+    for (i = 1; i <= count; i++)
+        if (times[i] <= t) typed = i;
+    if (typed > 0) {
+        text_sprite.SetImage(text[typed]);
+        text_sprite.SetOpacity(1);
+    }
+    # Lit while typing, blinking before and after.
+    if ((t >= 1.000 && t < 2.720) || Math.Int(t / 0.53) % 2 == 0)
+        cursor_sprite.SetOpacity(1);
+    else
+        cursor_sprite.SetOpacity(0);
+    cursor_sprite.SetPosition(line.x + (typed * 66.22 + 66.22 * 0.12) * scale, cursor_top, 2);
+}
+
+Plymouth.SetRefreshFunction(Refresh);

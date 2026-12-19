@@ -13,6 +13,9 @@ live-config-systemd
 calamares
 calamares-settings-debian
 
+# Boot splash: the theme is ours (config/includes.chroot, from brand/plymouth.py)
+plymouth
+
 # Desktop: Cutefish, from config/packages.chroot (desktop/stage-iso.sh puts
 # the pinned packages and our own builds there). Not its meta package, which
 # would bring cutefish-release and name the system "Cutefish OS".

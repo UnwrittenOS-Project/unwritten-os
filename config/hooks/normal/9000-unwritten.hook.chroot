@@ -19,3 +19,7 @@ done
 cp /usr/share/unwritten/os-release /usr/lib/os-release
 cp /usr/share/unwritten/issue /etc/issue
 cp /usr/share/unwritten/issue.net /etc/issue.net
+# The boot splash: our theme, in the initramfs of the live system and of the
+# systems installed from it.
+plymouth-set-default-theme unwritten
+update-initramfs -u -k all

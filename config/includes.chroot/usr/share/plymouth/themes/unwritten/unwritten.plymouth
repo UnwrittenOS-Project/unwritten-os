@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Unwritten OS
+Description=A cursor types the name, and blinks while the system loads.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/unwritten
+ScriptFile=/usr/share/plymouth/themes/unwritten/unwritten.script

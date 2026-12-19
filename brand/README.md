@@ -9,6 +9,7 @@ DejaVu Sans Mono like its sibling UnknownOS. Each script rebuilds its files.
 | `boot.py` | The boot animation, a cursor typing the name: `out/unwritten_dark.mp4` (the chosen one) and `out/unwritten_light.mp4` |
 | `contrib.py` | The contributors image, the W cut out of a page of names: `out/contributors.webp`; add names to `NAMES` |
 | `wallpaper.py` | Wallpaper ideas in `wallpaper-ideas/sheet.html`; with `final`, the chosen one, blue ink spreading in the dark: `final/wallpaper.jpg` (3840x2160), which the live image puts in place of Cutefish's default |
+| `plymouth.py` | The boot splash: the dark animation played by Plymouth (the name typed at the same times, then the cursor blinking while the system loads, and a disk password prompt), written to `config/includes.chroot/usr/share/plymouth/themes/unwritten/` |
 | `logo.py` | The first, plain wordmark ideas: `logo-ideas/sheet.html` |
 
 They need ImageMagick, ffmpeg and Google Chrome (headless, to draw the SVGs).
