@@ -104,6 +104,7 @@ grub-pc-bin
 systemd-cryptsetup
 systemd-timesyncd
 libnss-systemd
+libpam-systemd
 # Sound without gaps, and on laptops that need UCM profiles to have any.
 rtkit
 alsa-ucm-conf

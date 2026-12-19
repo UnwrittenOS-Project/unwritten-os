@@ -6,6 +6,10 @@ systemctl enable zramswap.service 2>/dev/null || true
 systemctl disable mbpfan.service
 # The login screen: its package leaves it off, for systems it is added to.
 systemctl enable cutefish-dm.service
+# Seats go through logind only. libseat1 takes "seatd | logind" and apt picks
+# seatd; a live user in the video group then gets seatd, the login screen
+# waits for logind to hand the session its VT, and ends it after 10 seconds.
+apt-get purge -y seatd
 # English only by default; other languages are added from the settings when wanted.
 sed -i 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen
 locale-gen
