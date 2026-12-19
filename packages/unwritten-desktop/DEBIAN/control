@@ -1,8 +1,8 @@
 Package: unwritten-desktop
-Version: 1
+Version: 2
 Architecture: all
 Maintainer: Unwritten OS <204489706+frs49@users.noreply.github.com>
-Depends: unwritten-release,
+Depends: unwritten-release, unwritten-hardware,
  cutefish-calculator, cutefish-calendar, cutefish-clock, cutefish-compositor,
  cutefish-core, cutefish-disk-utility, cutefish-dm, cutefish-filemanager,
  cutefish-framework, cutefish-icon-theme, cutefish-preview,

@@ -1,0 +1,25 @@
+#!/bin/sh
+# The hardware settings come from /usr/lib/modprobe.d; a file of the same
+# name in /etc would win over them.
+set -e
+
+if [ "$1" = configure ]; then
+    # The first ISOs put the Apple keyboard setting in /etc, outside any
+    # package. Only that file goes, never one an administrator wrote.
+    old=/etc/modprobe.d/unwritten-mac-keyboard.conf
+    if [ -f "$old" ] && ! dpkg-query -S "$old" >/dev/null 2>&1 \
+        && grep -q '^# Apple keyboards: ' "$old" \
+        && [ "$(grep -v '^#' "$old" | grep -c .)" = 1 ] \
+        && grep -q '^options hid_apple fnmode=[12]$' "$old"; then
+        rm -f "$old"
+    fi
+    # At once, on a keyboard that is plugged in now.
+    fnmode="$(sed -n 's/^options hid_apple fnmode=//p' /usr/lib/modprobe.d/unwritten-mac-keyboard.conf)"
+    if [ -n "$fnmode" ] && [ -w /sys/module/hid_apple/parameters/fnmode ]; then
+        echo "$fnmode" > /sys/module/hid_apple/parameters/fnmode || true
+    fi
+    # The initramfs loads hid_apple with these options at boot.
+    if command -v update-initramfs >/dev/null; then
+        update-initramfs -u
+    fi
+fi

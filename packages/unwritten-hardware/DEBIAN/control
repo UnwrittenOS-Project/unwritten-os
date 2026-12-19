@@ -1,0 +1,12 @@
+Package: unwritten-hardware
+Version: 1
+Architecture: all
+Maintainer: Unwritten OS <204489706+frs49@users.noreply.github.com>
+Depends: kmod, initramfs-tools
+Section: admin
+Priority: optional
+Homepage: https://unwrittenos-project.github.io/
+Description: Unwritten OS's settings for hardware
+ How Unwritten OS sets up particular hardware, kept in a package so that
+ updates can change it: on Apple keyboards the media keys (brightness,
+ sound) come first and F1-F12 with Fn, as on macOS.
